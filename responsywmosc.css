@@ -1,0 +1,200 @@
+body{
+    margin: 0;
+    font-family: 'Times New Roman', serif;
+    background-color: rgb(250, 221, 215);
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+#menu-toggle{
+    display: none;
+}
+
+#main-nav{
+    display: flex;
+    padding: 15px 5px;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(143, 94, 86);
+    color: rgb(250, 221, 215);
+    height: 70px;
+    z-index: 9998;
+}
+
+.hamburger{
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hamburger > span{
+    background-color: rgb(250, 221, 215);
+    width: 25px;
+    height: 3px;
+    display: block;
+
+}
+
+.nav-links{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    position: absolute;
+    top: 60px;
+    left: -100%;
+    height: calc(100vh - 65px);
+    box-sizing: border-box;
+    width: 100%;
+    transition: all 0.3s;
+    background-color: rgb(133, 87, 79);
+    z-index: 9999;
+}
+
+.nav-links li{
+    margin: 20px 0;
+}
+
+.nav-links a{
+    color: rgb(250, 221, 215); 
+    text-decoration: none;
+    font-size: 1.2rem;
+    display: block;
+    width: 100%;
+    gap: 40px;
+    padding: 20px;
+}
+
+#menu-toggle:checked ~ .nav-links {
+    left: 0;
+}
+#menu-toggle:checked ~ label span:first-child{display: none;}
+#menu-toggle:checked ~ label span:nth-child(2){rotate: -45deg;position: absolute; top: 48.5px;}
+#menu-toggle:checked ~ label span:nth-child(3){rotate: 45deg;top:45px;}
+
+@media (min-width: 768px){
+    .hamburger{
+        display: none;
+    }
+    .nav-links{
+        height: auto;
+        width: auto;
+        flex-direction: row;
+        position: static;
+        background-color: transparent;
+        gap: 20px;
+    }
+    
+}
+
+.nad_sg{
+    position: absolute;
+    top:200px;
+    background-color: rgba(160, 105, 95, 0.437);
+    padding: 100px 0px ;
+    width: 100%;
+}
+
+.nad_sg > h1, a{
+    color: rgb(250, 221, 215);
+    padding: 5px;
+}
+
+
+.oferty{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.karta{
+    margin: 20px;
+    padding: 5px 10px;
+    display: flex;
+    flex-direction:column;
+    justify-content: center;
+    align-items: center;
+    width: 350px;
+    height: 350px;
+    border:rgb(55, 23, 23) solid 2px;
+    border-radius: 10%;
+}
+
+.naglowek{
+    font-size: 30px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    color: rgb(128, 87, 67);
+    font-style: oblique;
+}
+
+.o_nas{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: center;
+}
+
+.lokalizacja{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid rgb(55, 23, 23);
+    border-radius: 16px;
+    overflow: hidden;
+    width: 420px;
+    height: 420px;
+    background-color: rgb(250, 221, 215);
+}
+
+.lokalizacja img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.opis_l{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgb(55, 23, 23);
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 400px;
+    background-color: rgba(160, 105, 95, 0.15);
+    text-align: center;
+}
+
+.opis_l h1{
+    font-size: 22px;
+    color: rgb(55, 23, 23);
+}
+
+.lokalizacja:hover,
+.karta:hover{
+    transform: translateY(-5px);
+    transition: 0.3s;
+}
+
+@media (max-width: 768px){
+    .nad_sg{
+        padding: 10px;
+        top: 120px;
+    }
+    .glowna img{
+        height: 15rem;
+    }
+    .oferty{
+        flex-direction: column;
+    }
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
